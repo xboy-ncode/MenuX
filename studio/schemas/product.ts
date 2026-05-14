@@ -32,6 +32,33 @@ export default {
       type: 'string', 
       title: 'Categoría', 
       description: 'Categoría libre (Ej: Hamburguesas, Laptops, Pasteles)'
+    },
+    {
+      name: 'featured',
+      type: 'boolean',
+      title: '¿Destacar en el Slider?',
+      description: 'Si se activa, el producto aparecerá en el carrusel superior de la skin.',
+      initialValue: false
+    },
+    {
+      name: 'images',
+      type: 'array',
+      title: 'Galería de Imágenes',
+      of: [{ type: 'image', options: { hotspot: true } }]
+    },
+    {
+      name: 'specs',
+      type: 'array',
+      title: 'Especificaciones Técnicas (Solo para Tech)',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            { name: 'label', type: 'string', title: 'Etiqueta (Ej: Procesador)' },
+            { name: 'value', type: 'string', title: 'Valor (Ej: Apple M3)' }
+          ]
+        }
+      ]
     }
   ]
 }

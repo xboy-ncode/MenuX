@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/main.astro";
+import { Flame, Terminal, CakeSlice } from "lucide-react";
 ---
 
 <Layout title="MenuX | Selecciona tu Experiencia">
@@ -9,7 +10,7 @@ import Layout from "../layouts/main.astro";
     <div class="absolute inset-0 z-0 bg-gradient-to-br from-background to-card opacity-80" />
 
     <div class="relative z-10 text-center max-w-4xl mx-auto">
-      <h1 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-destructive uppercase italic tracking-tighter drop-shadow-lg mb-4">
+      <h1 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-destructive uppercase italic tracking-tighter drop-shadow-lg mb-4 font-['Outfit']">
         MenuX Demo
       </h1>
       <p class="text-xl md:text-2xl text-muted-foreground font-light mb-12">
@@ -25,7 +26,9 @@ import Layout from "../layouts/main.astro";
           class="group relative bg-slate-900 border-2 border-orange-600/50 hover:border-orange-500 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-orange-500/20 overflow-hidden"
         >
           <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          <div class="text-6xl mb-4">🍔</div>
+          <div class="flex justify-center mb-4 transition-transform duration-500 group-hover:scale-110">
+            <Flame className="w-16 h-16 text-orange-500" />
+          </div>
           <h2 class="text-2xl font-bold text-orange-500 uppercase tracking-widest mb-2 font-['Bebas_Neue']">Fast Food</h2>
           <p class="text-slate-400 text-sm">Fuego, brasas y colores cálidos para despertar el apetito.</p>
         </a>
@@ -37,7 +40,9 @@ import Layout from "../layouts/main.astro";
           class="group relative bg-[#0a0f14] border-2 border-green-500/50 hover:border-green-400 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-green-500/20 overflow-hidden"
         >
           <div class="absolute inset-0 bg-gradient-to-t from-green-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          <div class="text-6xl mb-4">💻</div>
+          <div class="flex justify-center mb-4 transition-transform duration-500 group-hover:scale-110">
+            <Terminal className="w-16 h-16 text-green-400" />
+          </div>
           <h2 class="text-2xl font-bold text-green-400 uppercase tracking-widest mb-2 font-['Bebas_Neue']">Tech & Gadgets</h2>
           <p class="text-slate-400 text-sm">Diseño oscuro, brillante y futurista estilo terminal.</p>
         </a>
@@ -49,7 +54,9 @@ import Layout from "../layouts/main.astro";
           class="group relative bg-white border-2 border-rose-300 hover:border-rose-500 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-rose-500/20 overflow-hidden"
         >
           <div class="absolute inset-0 bg-gradient-to-t from-rose-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          <div class="text-6xl mb-4">🍰</div>
+          <div class="flex justify-center mb-4 transition-transform duration-500 group-hover:scale-110">
+            <CakeSlice className="w-16 h-16 text-rose-500" />
+          </div>
           <h2 class="text-2xl font-bold text-rose-600 uppercase tracking-widest mb-2 font-['Bebas_Neue']">Repostería</h2>
           <p class="text-slate-500 text-sm">Tonos pastel, blancos y acentos cereza para algo más dulce.</p>
         </a>

@@ -2,6 +2,7 @@ import React from 'react';
 import { useStore } from '@nanostores/react';
 import { themeStore } from '@/store/themeStore';
 import { ProductCard } from './ProductCard';
+import { Sparkles } from "lucide-react";
 import type { Product } from '@/types';
 
 interface Props {
@@ -39,11 +40,29 @@ export const ProductList = ({ products }: Props) => {
     <div className="space-y-12">
       {Object.entries(grouped).map(([category, items]) => (
         <section key={category}>
-          <div className="flex items-center gap-4 mb-6">
-            <h2 className="text-2xl font-bold text-primary uppercase border-l-4 border-destructive pl-4">
-              {category}
-            </h2>
-            <div className="h-px bg-border flex-grow" />
+          <div className="flex items-center gap-4 mb-8">
+            {currentTheme === 'tech' ? (
+              <h2 className="text-xl font-mono font-bold text-primary flex items-center gap-2">
+                <span className="bg-primary text-black px-1">DIRECTORY</span>
+                <span className="opacity-70">/root/</span>{category.toUpperCase()}
+              </h2>
+            ) : currentTheme === 'bakery' ? (
+              <div className="flex flex-col items-center w-full">
+                <h2 className="text-4xl font-['Dancing_Script'] font-bold text-rose-500">
+                  {category}
+                </h2>
+                <div className="flex items-center gap-2 mt-1">
+                  <div className="h-[1px] w-12 bg-rose-200" />
+                  <Sparkles className="h-3 w-3 text-rose-300" />
+                  <div className="h-[1px] w-12 bg-rose-200" />
+                </div>
+              </div>
+            ) : (
+              <h2 className="text-2xl font-['Bebas_Neue'] tracking-widest text-primary border-l-4 border-destructive pl-4 uppercase">
+                {category}
+              </h2>
+            )}
+            {currentTheme !== 'bakery' && <div className="h-px bg-border/30 flex-grow" />}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
