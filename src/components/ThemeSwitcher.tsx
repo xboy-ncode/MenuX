@@ -15,7 +15,6 @@ export const ThemeSwitcher = () => {
     themeStore.set(theme);
   };
 
-  // Avoid hydration mismatch by using a default for SSR and the real theme after mounting
   const activeTheme = mounted ? currentTheme : 'fast-food';
 
   return (
