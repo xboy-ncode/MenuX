@@ -6,27 +6,32 @@ import type { Product } from '../../types';
 import { Button } from '../ui/button';
 import { addCartItem } from '../../store/cart';
 import { Sparkles, ShoppingBag, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useStore } from '@nanostores/react';
-import { themeStore } from '@/store/themeStore';
 
 interface Props {
   products: Product[];
 }
 
 export const BakeryHero = ({ products }: Props) => {
-  const theme = useStore(themeStore);
   const featured = products.filter(p => p.featured && p.businessType === 'bakery');
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000, stopOnInteraction: false })]);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 8000, stopOnInteraction: false })]);
 
   const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
+    if (emblaApi) {
+      emblaApi.scrollPrev();
+      const autoplay = emblaApi.plugins()?.autoplay;
+      if (autoplay) autoplay.reset();
+    }
   }, [emblaApi]);
 
   const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
+    if (emblaApi) {
+      emblaApi.scrollNext();
+      const autoplay = emblaApi.plugins()?.autoplay;
+      if (autoplay) autoplay.reset();
+    }
   }, [emblaApi]);
 
-  if (theme !== 'bakery' || featured.length === 0) return null;
+  if (featured.length === 0) return null;
 
   return (
     <div className="relative mb-16 group">
@@ -45,21 +50,21 @@ export const BakeryHero = ({ products }: Props) => {
               </div>
 
               {/* Contenido */}
-              <div className="relative z-10 px-8 md:px-16 max-w-2xl">
+              <div className="relative z-10 px-8 md:px-16 max-w-2xl lg:max-w-3xl">
                 <div className="flex items-center gap-2 text-rose-400 mb-4 animate-bounce">
                   <Sparkles size={20} />
                   <span className="uppercase tracking-[0.3em] text-xs font-bold font-['Montserrat']">Recomendación del Chef</span>
                 </div>
                 
-                <h2 className="text-5xl md:text-7xl font-['Dancing_Script'] font-black text-rose-600 leading-tight mb-6">
+                <h2 className="text-4xl md:text-5xl lg:text-6xl font-['Dancing_Script'] font-black text-rose-600 leading-tight mb-6 max-w-[90%] break-words">
                   {product.name}
                 </h2>
                 
-                <p className="text-rose-900/70 text-lg md:text-xl font-light italic mb-8 line-clamp-2">
+                <p className="text-rose-900/70 text-lg md:text-xl font-light italic mb-8 line-clamp-3 max-w-xl">
                   "{product.description || "Descubre el sabor único de nuestra repostería artesanal."}"
                 </p>
 
-                <div className="flex items-center gap-6">
+                <div className="flex flex-wrap items-center gap-6">
                   <Button 
                     onClick={() => addCartItem(product)}
                     className="bg-rose-500 hover:bg-rose-600 text-white rounded-full px-8 py-6 text-lg font-bold shadow-xl shadow-rose-200"

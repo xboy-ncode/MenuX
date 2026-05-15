@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { themeStore } from '@/store/themeStore';
 import { ProductCard } from './ProductCard';
@@ -11,12 +11,19 @@ interface Props {
 
 export const ProductList = ({ products }: Props) => {
   const currentTheme = useStore(themeStore);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeTheme = mounted ? currentTheme : 'fast-food';
 
   // Filtrar productos por el theme actual (businessType)
   // Si no tienen businessType (antiguos), los asignamos por defecto a 'fast-food'
   const filteredProducts = products.filter(p => {
     const type = p.businessType || 'fast-food';
-    return type === currentTheme;
+    return type === activeTheme;
   });
 
   // Agrupar por categorías
@@ -30,7 +37,7 @@ export const ProductList = ({ products }: Props) => {
   if (filteredProducts.length === 0) {
     return (
       <div className="text-center text-muted-foreground py-12">
-        <p>No hay productos disponibles para esta skin ({currentTheme}).</p>
+        <p>No hay productos disponibles para esta skin ({activeTheme}).</p>
         <p className="text-sm mt-2">Añade productos en Sanity con este Tipo de Negocio.</p>
       </div>
     );
@@ -41,12 +48,12 @@ export const ProductList = ({ products }: Props) => {
       {Object.entries(grouped).map(([category, items]) => (
         <section key={category}>
           <div className="flex items-center gap-4 mb-8">
-            {currentTheme === 'tech' ? (
+            {activeTheme === 'tech' ? (
               <h2 className="text-xl font-mono font-bold text-primary flex items-center gap-2">
                 <span className="bg-primary text-black px-1">DIRECTORY</span>
                 <span className="opacity-70">/root/</span>{category.toUpperCase()}
               </h2>
-            ) : currentTheme === 'bakery' ? (
+            ) : activeTheme === 'bakery' ? (
               <div className="flex flex-col items-center w-full">
                 <h2 className="text-4xl font-['Dancing_Script'] font-bold text-rose-500">
                   {category}
@@ -62,7 +69,7 @@ export const ProductList = ({ products }: Props) => {
                 {category}
               </h2>
             )}
-            {currentTheme !== 'bakery' && <div className="h-px bg-border/30 flex-grow" />}
+            {activeTheme !== 'bakery' && <div className="h-px bg-border/30 flex-grow" />}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

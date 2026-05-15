@@ -3,9 +3,8 @@ import Layout from "../layouts/main.astro";
 import { client } from "../lib/sanity";
 import { ProductList } from "../components/menu/ProductList";
 import { CartDialog } from "../components/cart/CartDialog";
-import { BakeryHero } from "../components/menu/BakeryHero";
+import { DynamicHero } from "../components/menu/DynamicHero";
 import { themeStore } from "../store/themeStore";
-import { useStore } from "@nanostores/react";
 import type { Product } from "../types";
 
 // 1. Fetch de todos los productos (se filtrarán en el cliente)
@@ -36,8 +35,8 @@ const products = await client.fetch<Product[]>(
       </p>
     </header>
 
-    {/* Hero Dinámico para Bakery */}
-    <BakeryHero client:load products={products} />
+    {/* Hero Dinámico (Maneja las 3 skins internamente) */}
+    <DynamicHero client:load products={products} />
 
     {/* Listado de Productos Dinámico */}
     <ProductList client:load products={products} />

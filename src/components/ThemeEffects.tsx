@@ -43,11 +43,18 @@ const BakeryDecorations = () => {
 };
 
 export const ThemeEffects = () => {
-  const theme = useStore(themeStore);
+  const currentTheme = useStore(themeStore);
+  const [mounted, setMounted] = React.useState(false);
 
-  if (theme === 'fast-food') return <FireParticles />;
-  if (theme === 'tech') return <TechGrid />;
-  if (theme === 'bakery') return <BakeryDecorations />;
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeTheme = mounted ? currentTheme : 'fast-food';
+
+  if (activeTheme === 'fast-food') return <FireParticles />;
+  if (activeTheme === 'tech') return <TechGrid />;
+  if (activeTheme === 'bakery') return <BakeryDecorations />;
   
   return null;
 };
